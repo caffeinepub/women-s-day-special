@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   FONT FACES — Self-hosted from /assets/fonts/
+   ============================================ */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree-VariableFont_wght.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================
+   DESIGN TOKENS — Dark Navy / Gold Palette
+   Deep navy, steel blue, amber gold, off-white
+   ============================================ */
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Core surface — deep navy */
+    --background: 0.12 0.04 240;
+    --foreground: 0.92 0.03 60;
+
+    /* Card */
+    --card: 0.14 0.04 240;
+    --card-foreground: 0.88 0.03 60;
+
+    /* Popover */
+    --popover: 0.14 0.04 240;
+    --popover-foreground: 0.88 0.03 60;
+
+    /* Primary — steel blue */
+    --primary: 0.55 0.14 200;
+    --primary-foreground: 0.97 0.02 60;
+
+    /* Secondary */
+    --secondary: 0.20 0.06 230;
+    --secondary-foreground: 0.80 0.04 220;
+
+    /* Muted */
+    --muted: 0.18 0.05 230;
+    --muted-foreground: 0.60 0.05 220;
+
+    /* Accent — amber gold */
+    --accent: 0.80 0.14 70;
+    --accent-foreground: 0.12 0.04 240;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border, input, ring */
+    --border: 0.28 0.07 230;
+    --input: 0.28 0.07 230;
+    --ring: 0.55 0.14 200;
+
+    /* Charts */
+    --chart-1: 0.55 0.14 200;
+    --chart-2: 0.80 0.14 70;
+    --chart-3: 0.45 0.12 220;
+    --chart-4: 0.65 0.10 180;
+    --chart-5: 0.35 0.10 240;
+
+    /* Sidebar */
+    --sidebar: 0.10 0.04 240;
+    --sidebar-foreground: 0.88 0.03 60;
+    --sidebar-primary: 0.55 0.14 200;
+    --sidebar-primary-foreground: 0.97 0.02 60;
+    --sidebar-accent: 0.18 0.05 230;
+    --sidebar-accent-foreground: 0.80 0.04 220;
+    --sidebar-border: 0.28 0.07 230;
+    --sidebar-ring: 0.55 0.14 200;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", system-ui, sans-serif;
+  }
+}
+
+/* ============================================
+   FLOATING PARTICLES ANIMATION
+   ============================================ */
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes float-particle-drift {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(50vh) rotate(180deg) translateX(-30px);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) translateX(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 0 0 20px oklch(0.55 0.14 200 / 0.4), 0 2px 8px oklch(0 0 0 / 0.5);
+  }
+  50% {
+    text-shadow: 0 0 40px oklch(0.55 0.14 200 / 0.6), 0 0 80px oklch(0.55 0.14 200 / 0.25), 0 2px 8px oklch(0 0 0 / 0.5);
+  }
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Particle elements — small geometric dots/diamonds */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: oklch(0.55 0.14 200 / 0.5);
+  transform: rotate(45deg);
+}
+
+.particle-1  { left: 5%;   animation: float-particle 10s linear 0s infinite; }
+.particle-2  { left: 10%;  animation: float-particle-drift 13s linear 1.5s infinite; width: 4px; height: 4px; background: oklch(0.80 0.14 70 / 0.45); }
+.particle-3  { left: 18%;  animation: float-particle 11s linear 3s infinite; width: 8px; height: 8px; background: oklch(0.50 0.12 210 / 0.4); }
+.particle-4  { left: 25%;  animation: float-particle-drift 14s linear 0.5s infinite; width: 5px; height: 5px; }
+.particle-5  { left: 32%;  animation: float-particle 9s linear 2s infinite; background: oklch(0.75 0.12 65 / 0.5); }
+.particle-6  { left: 40%;  animation: float-particle-drift 12s linear 4s infinite; width: 4px; height: 4px; }
+.particle-7  { left: 48%;  animation: float-particle 15s linear 1s infinite; width: 7px; height: 7px; background: oklch(0.45 0.14 200 / 0.45); }
+.particle-8  { left: 55%;  animation: float-particle-drift 11s linear 3.5s infinite; }
+.particle-9  { left: 63%;  animation: float-particle 13s linear 0.8s infinite; width: 5px; height: 5px; background: oklch(0.82 0.10 70 / 0.5); }
+.particle-10 { left: 72%;  animation: float-particle-drift 10s linear 2.5s infinite; background: oklch(0.60 0.14 200 / 0.4); }
+.particle-11 { left: 80%;  animation: float-particle 12s linear 1.2s infinite; width: 6px; height: 6px; }
+.particle-12 { left: 88%;  animation: float-particle-drift 14s linear 0s infinite; width: 4px; height: 4px; background: oklch(0.78 0.12 68 / 0.45); }
+.particle-13 { left: 93%;  animation: float-particle 11s linear 4.5s infinite; }
+.particle-14 { left: 2%;   animation: float-particle-drift 16s linear 2.2s infinite; width: 3px; height: 3px; background: oklch(0.55 0.10 215 / 0.4); }
+.particle-15 { left: 70%;  animation: float-particle 9s linear 5s infinite; width: 8px; height: 8px; background: oklch(0.48 0.14 205 / 0.45); }
+
+/* Section reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    animation: none !important;
+    display: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  [class*="animate-"] {
+    animation: none !important;
+  }
+}
+
+/* Shimmer skeleton */
+.skeleton-shimmer {
+  background: linear-gradient(90deg,
+    oklch(0.18 0.05 230) 0%,
+    oklch(0.22 0.04 230) 50%,
+    oklch(0.18 0.05 230) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Gallery hover caption */
+.gallery-card .caption-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-card:hover .caption-overlay {
+  opacity: 1;
+}
+
+/* Utility animation classes */
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease forwards;
+  opacity: 0;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-bounce-arrow {
+  animation: bounce-arrow 1.5s ease-in-out infinite;
+}
